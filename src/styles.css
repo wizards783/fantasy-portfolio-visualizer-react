@@ -63,3 +63,4 @@ button.cell { cursor: pointer; } button.cell:hover { filter: brightness(1.12); }
 table.roster { width: 100%; border-collapse: collapse; font-size: 14px; } .roster th { padding: 6px 8px; opacity: .75; border-bottom: 1px solid var(--border); }
 .roster td { padding: 5px 8px; } .roster tr.rule td { border-top: 1px solid var(--border); }
 .pill { border-radius: 11px; padding: 2px 9px; font-size: 12px; font-weight: 600; }
+.cols2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 16px; }

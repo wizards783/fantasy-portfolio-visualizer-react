@@ -26,3 +26,12 @@ Users can also upload a newer rankings CSV in the Portfolio tab ("Draft history 
 Push to GitHub, then Settings -> Pages -> Source: "GitHub Actions". `.github/workflows/deploy.yml` tests, builds and deploys
 on every push to `main`. Asset paths are relative, so project sites (`user.github.io/repo/`) work. Cloudflare Pages / Netlify
 also work: build command `npm run build`, output directory `dist`.
+
+## Analysis tab data
+The Analysis tab reads `public/data/analysis.json`, which is built from the full contest export. That CSV is ~800 MB, so it is
+git-ignored (`the_dinger*.csv`) and only the small JSON summary is committed. Rebuild it locally (needs Python with pandas):
+
+    python scripts/analysis/fetch_stats.py the_dinger_rd1.csv      # MLB ids + 2026 game logs -> analysis-cache/ (git-ignored)
+    python scripts/analysis/build_analysis.py the_dinger_rd1.csv   # -> public/data/analysis.json
+
+`build_analysis.py` reads 2025 Savant percentiles from `$UD_SRC/data_cache` (default `../underdog-fantasy-visualizer`).

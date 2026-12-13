@@ -2,3 +2,8 @@ node_modules/
 dist/
 *.local
 .claude/settings.local.json
+the_dinger*.csv
+*.csv.zip
+analysis-cache/
+__pycache__/
+*.pyc

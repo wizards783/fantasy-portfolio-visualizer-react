@@ -1,11 +1,12 @@
 import Plotly from "plotly.js/lib/core";
 import bar from "plotly.js/lib/bar";
+import heatmap from "plotly.js/lib/heatmap";
 import scatter from "plotly.js/lib/scatter";
 import scatterpolar from "plotly.js/lib/scatterpolar";
 import createPlotlyComponent from "react-plotly.js/factory";
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
-Plotly.register([bar, scatter, scatterpolar]);
+Plotly.register([bar, heatmap, scatter, scatterpolar]);
 const PlotlyPlot = createPlotlyComponent(Plotly);
 
 export const PALETTE = ["#4c78a8", "#f58518", "#54a24b", "#e45756", "#72b7b2", "#eeca3b", "#b279a2", "#ff9da6", "#9d755d", "#bab0ac"];
