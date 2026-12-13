@@ -22,7 +22,6 @@ export function PlayersTab({ kind }: { kind: Kind }) {
   const defaults = H ? H_DEFAULT_WEIGHTS : P_DEFAULT_WEIGHTS;
 
   const [topn, setTopn] = usePersisted(`${k}:topn`, H ? 250 : 200);
-  const [rankBy, setRankBy] = usePersisted<"WAR" | "UD Pts">(`${k}:rankby`, "UD Pts");
   const [minVol, setMinVol] = usePersisted(`${k}:minvol`, H ? 100 : 30);
   const [teamsSel, setTeamsSel] = usePersisted<string[]>(`${k}:teams`, []);
   const [posSel, setPosSel] = usePersisted<string[]>(`${k}:pos`, []);
@@ -30,7 +29,7 @@ export function PlayersTab({ kind }: { kind: Kind }) {
   const [weights, setWeights] = useWeights(H ? "H" : "P");
   const [tab, setTab] = usePersisted<string>(`${k}:tab`, "Leaderboard");
 
-  const res = useProjections(H ? "H" : "P", { topN: topn, rankBy });
+  const res = useProjections(H ? "H" : "P", { topN: topn, rankBy: "UD Pts" });
   const { ranks } = useRanks();
   const hasAdp = ranks != null;
   const all = res.rows;
@@ -62,8 +61,7 @@ export function PlayersTab({ kind }: { kind: Kind }) {
     <aside className="sidebar">
       <h3>{H ? "Projections" : "Pitcher projections"}</h3>
       <NumberInput label={`Top N ${noun}`} min={50} max={600} step={10} value={topn} onChange={setTopn} />
-      <Segmented label="Rank by" options={["UD Pts", "WAR"]} value={rankBy} onChange={setRankBy} />
-      <Note>FanGraphs OOPSY, top {all.length} by {rankBy === "WAR" ? "FanGraphs WAR" : "UD Pts"}.
+      <Note>FanGraphs OOPSY, top {all.length} by UD Pts.
         {res.savantYear ? ` Savant ${res.savantYear} percentiles.` : ""} Data refreshed {res.built?.slice(0, 10)}.
         {res.noQs ? " No QS column in the file, so QS points are not included." : ""}</Note>
       <Slider label={`Minimum ${volName}`} min={0} max={Math.floor(maxVol)} step={H ? 10 : 5} value={minVol} onChange={setMinVol} />

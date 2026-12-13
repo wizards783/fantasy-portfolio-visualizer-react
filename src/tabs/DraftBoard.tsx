@@ -142,8 +142,6 @@ function ValueView({ value, k, setK }: { value: ReturnType<typeof valueTable>; k
       <div><p><b>Most undervalued</b> ({m.unit}, higher = better value)</p><Table rows={best} cols={cols} rowKey={(r) => r.id} initialSort={{ key: "v", desc: true }} /></div>
       <div><p><b>Most overvalued</b></p><Table rows={worst} cols={cols} rowKey={(r) => r.id} initialSort={{ key: "v", desc: false }} /></div>
     </div>
-    <Note>Undervalued = projects for more than the draft slot implies (positive); overvalued = projects for less. Points over replacement compares a player with what you could get
-      from the undrafted pool at his position. The ADP-curve measures compare with the typical projection at that ADP. A big gap can also mean the market knows something OOPSY does not (role, injury, playing time).</Note>
     <Plot data={traces} height={560} layout={{ title: { text: "Projected points vs ADP (dotted = typical projection at that ADP, by position)" },
       xaxis: { title: { text: "ADP" } }, yaxis: { title: { text: "Projected UD points (OOPSY)" } } }} />
   </>;

@@ -51,7 +51,6 @@ export function Schedule() {
       : !state.games ? <Info>Fetching MLB schedule…</Info>
       : !state.games.length ? <Info kind="warn">No regular-season games found between {start} and {end}. The schedule may not be out yet.</Info>
       : <>
-        <Note>{labels.join(" · ")} · {span(start, end)}: {state.games.length / 2} games. Week counts are Mon-Sun; @ = away (no prefix = home), x = games in the series within that round.</Note>
         <Table rows={rows} cols={cols} rowKey={(r) => r.team} maxHeight={1100} />
         <Note>Total G is out of at most {maxTotal}.</Note>
         <Expander title="Games per week, all weeks">
